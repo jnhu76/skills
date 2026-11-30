@@ -1,4 +1,4 @@
-# jn-company
+# company-generation-screener
 
 ## 这个 skill 是干什么的？
 
@@ -26,7 +26,7 @@
 ## 调用 Prompt
 
 ```markdown
-请使用 `jn-company` skill 分析下面这家公司。
+请使用 `company-generation-screener` skill 分析下面这家公司。
 
 公司：
 

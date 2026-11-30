@@ -1,5 +1,5 @@
 ---
-name: jn-bug
+name: bug-or-boundary
 description: Classify an observed behavior as bug, boundary, gap, environment issue, misuse, or debt.
 origin: hoooo.org
 disable-model-invocation: true

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Breaking naming change: restore descriptive names for nine former personal-prefix skills. Update paths, indexes and invocation examples; see [MIGRATION.md](MIGRATION.md). Skill behavior and attribution are unchanged.
+
 ## 0.4.0
 
 - Remove `scripts/`.

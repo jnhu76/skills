@@ -1,5 +1,5 @@
 ---
-name: jn-company
+name: company-generation-screener
 description: Analyze a company via Chinese industrial generation framework — real candidate or narrative stock.
 origin: hoooo.org
 disable-model-invocation: true
