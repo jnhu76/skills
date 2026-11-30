@@ -28,7 +28,7 @@ The pack helps the reviewer check:
 - side-effect changes
 - pollution risk
 - regression proof
-- Context7 evidence for external API / framework / ORM / protocol behavior
+- External evidence for API / framework / ORM / protocol behavior
 
 ## Core Rule
 
@@ -98,7 +98,7 @@ Default allowed context:
 3. `git diff --name-only`
 4. changed-file diff hunks related to the Scope Lock
 5. user-provided test results
-6. user-provided Context7 Evidence
+6. user-provided external evidence
 7. user-provided non-goals
 
 Default forbidden context:
@@ -184,11 +184,9 @@ Correct behavior:
 - report the mismatch
 - suggest the likely path under `phase1.7`
 
-## Context7 Review Gate
+## External Evidence Review Gate
 
-If the PR touches external behavior, the reviewer must check Context7 evidence.
-
-Context7 is required for:
+If correctness depends on material external behavior, verify the version-specific claim using Context7, upstream documentation/source, or a controlled reproduction as appropriate. A repository-mandated provider remains mandatory; tool availability alone does not establish evidence. Verify the following when material:
 
 - external libraries / frameworks
 - ORM / database behavior
@@ -201,21 +199,7 @@ Context7 is required for:
 - build tools / package manager / config loader
 - auth / session / token / permission libraries
 
-During Review Context Pack generation, do not perform deep Context7 research unless the user explicitly asks.
-Only classify required Context7 topics and record whether evidence was already provided.
-The final reviewer must verify missing evidence before trusting external behavior.
-
-If Context7 evidence is missing or unrelated, the Review Context Pack should instruct the final reviewer to mark:
-
-```text
-REQUEST CHANGES
-```
-
-Reason:
-
-```text
-This PR depends on external API / library / framework / protocol behavior, but the implementation lacks verified Context7 evidence.
-```
+During pack generation, classify the external claims, versions and available evidence; do not perform deep research unless requested. The final reviewer verifies missing material evidence. Record the provider, version, source and the exact claim supported. If the evidence is absent or inadequate, request the smallest sufficient witness; a material unresolved correctness risk blocks approval. Missing Context7 alone is not a defect when equally authoritative evidence is available and repository policy permits it.
 
 The pack may still note obvious visible risks, but should not perform deep final review itself.
 
@@ -241,7 +225,7 @@ Try to collect:
 - `git diff --name-only`
 - relevant diff hunks
 - test results, if already provided
-- Context7 Evidence, if already provided
+- External evidence, if already provided
 - known non-goals
 - requested output path
 
@@ -278,11 +262,11 @@ State what context was used and what was intentionally not inspected.
 
 If extra context was inspected, include the expansion trigger.
 
-### 4. Check Context7 Evidence Gate
+### 4. Check External Evidence Gate
 
 State:
 
-- Context7 required: YES / NO / UNCLEAR
+- External evidence required: YES / NO / UNCLEAR
 - reason
 - evidence present or missing
 - final reviewer action
@@ -330,7 +314,7 @@ Depending on the PR, include checks for:
 - queue / cache / external payload
 - frontend state machine
 - caller compatibility
-- external API / framework behavior backed by Context7
+- external API / framework behavior backed by version-specific evidence
 
 ### 8. List Pollution Risks
 
@@ -365,7 +349,7 @@ The evidence can be:
 - e2e test
 - concurrency test
 - migration / seed verification
-- Context7 Evidence
+- External Evidence
 - manual reproduction note
 - targeted diff check
 
@@ -389,7 +373,7 @@ Blocking rules:
 
 - correctness / security / data-integrity / contract bugs introduced by this PR: blocking
 - current PR behavior lacking test proof: blocking or important
-- missing Context7 evidence for required external behavior: blocking
+- missing adequate evidence for material external correctness claims: blocking
 - unverified risk inside current impact chain: request test or evidence
 - historical debt: record only, not blocking
 - unrelated issue: out of scope
@@ -427,11 +411,11 @@ Blocking rules:
 
 - Files in Changed Surface table (section 5).
 - Files in Impact Map (section 6) that are inside Scope Lock.
-- Context7 evidence listed in section 4.
+- External evidence listed in section 4.
 
-### Context7 actions
+### External evidence actions
 
-Before reviewing external behavior, call Context7 for each topic listed in Context7 Evidence Gate (section 4). If Context7 is required but evidence is missing, mark as blocking in Required Reviewer Output (section 11).
+Before relying on a material external claim, verify each required topic in External Evidence Gate (section 4) using the repository-required provider or equivalent version-specific primary evidence. If the claim remains unsupported and material, mark the gap as blocking in Required Reviewer Output (section 11).
 
 ### Expansion rule
 
@@ -481,12 +465,12 @@ If any boundary is violated:
 
 -
 
-## 4. Context7 Evidence Gate
+## 4. External Evidence Gate
 
-- Context7 required: YES / NO / UNCLEAR
+- External evidence required: YES / NO / UNCLEAR
 - Reason:
 
-| Topic | Needs Context7? | Evidence present? | Gap | Reviewer action |
+| Topic | Needs external evidence? | Evidence present? | Gap | Reviewer action |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
@@ -602,7 +586,7 @@ This skill must not:
 - turn historical debt into a current PR blocker
 - treat boundary as “only changed files”
 - expand current PR fix scope for reviewer curiosity
-- forgive missing Context7 evidence when external behavior is central
+- approve an unsupported material external behavior claim
 
 ## Final Rule
 

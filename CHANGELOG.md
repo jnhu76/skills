@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Replace jn-audit's linear evidence scale with independent claim-specific dimensions; remove arbitrary output quotas in jn-audit and jn-semantic.
+- Add audit-derived optional probes and a manual regression specification based on historical Exam/Sluice issues. No model evaluation results are claimed.
+- Load simplify's test-portfolio procedure on demand and allow equivalent version-specific external evidence in bounded-review-context where repository policy permits.
+
 ## 0.4.0
 
 - Remove `scripts/`.

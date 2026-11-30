@@ -13,7 +13,7 @@
 
 | Abstraction | Status | Evidence | Notes |
 |---|---|---|---|
-| ... | core/secondary/missing/accidental | Lx: ... | ... |
+| ... | core/secondary/missing/accidental | source / revision / observed or inferred | ... |
 
 ## 3. Contract Map
 
@@ -46,7 +46,8 @@
 
 **Observed behavior:** ...
 **Expected behavior:** ...
-**Evidence:** Docs / Config / Code / Tests / Runtime / Maintainer intent
+**Evidence:** Authority / implementation / runtime witness / oracle adequacy / correspondence / provenance (applicable dimensions only; mark unknowns)
+**Verification:** executed / reported / inferred / not run; exact source or command when available
 **Classification:** bug / boundary / gap / docs / env / misuse / debt / security
 **Confidence:** low / medium / high
 **Reasoning:** ...

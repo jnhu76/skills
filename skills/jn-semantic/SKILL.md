@@ -30,7 +30,7 @@ A research gap appears when a claimed feature has hidden preconditions, a guaran
 
 ## Required Output Style
 
-Produce structured analysis in Chinese unless the user asks otherwise. Prefer these sections:
+Produce structured analysis in Chinese unless the user asks otherwise. Choose a focused answer for a narrow question; use the following sections only as applicable for a full semantic model. Empty dimensions are valid; never manufacture primitives, states or gaps to meet a quota.
 
 1. 第一性目标
 2. 基本操作
@@ -74,19 +74,19 @@ Find the smallest repeated actions. Operations should be verbs. If an operation 
 
 Examples: read/write/execute for sandbox; point lookup/range scan for database; spawn/await/block for runtime.
 
-**Completion criterion**: Operation list complete with at least 5 primitive verbs.
+**Completion criterion**: Identify all relevant primitive operations at the chosen scope; justify the decomposition, not a count.
 
 ### Step 3: Identify Objects and Resources
 
 The same operation has different meaning on different objects. Build a table: Operation | Object | Semantic meaning.
 
-**Completion criterion**: At least 3 operation-object pairs with distinct semantic meanings.
+**Completion criterion**: Identify operation-object pairs that change semantics; one or none is valid if supported.
 
 ### Step 4: Identify States, Stages, and Conditions
 
 Semantic differences appear under state changes. Ask: When does the same operation become legal, illegal, expensive, unsafe, or meaningless?
 
-**Completion criterion**: At least 2 state-dependent semantic differences identified.
+**Completion criterion**: Identify relevant state-dependent distinctions, or explain why the operation is state-independent or unknown.
 
 ### Step 5: Identify Observable Effects
 
@@ -100,7 +100,7 @@ If no observable effect can be defined, the semantic claim is probably too vague
 
 A semantic model is not complete until it can say: allowed / denied / persisted / rolled back / ordered / visible / isolated / failed / retried.
 
-**Completion criterion**: At least one rule of the form "If condition, then behavior" is defined.
+**Completion criterion**: State supported conditional guarantees where identifiable; mark unestablished guarantees rather than inventing them.
 
 ---
 
@@ -128,7 +128,7 @@ A good semantic extraction should:
 - Distinguish feature from semantic guarantee.
 - Identify operations, objects, states, and effects.
 - Produce at least one rule of the form `condition → behavior`.
-- Identify hidden assumptions and substrate dependencies.
+- Identify hidden assumptions and substrate dependencies. For a universal rule or guard, trace semantic participants across direct calls, wrappers, callbacks, cleanup, aliases and independent entry points; distinguish actual coverage from examples and seek a representation-changing counterexample. A locally passing test does not establish semantic closure.
 - Separate safety, performance, compatibility, and recovery semantics.
 - Produce testable research or engineering gaps.
 - Suggest experiments with controlled variables.

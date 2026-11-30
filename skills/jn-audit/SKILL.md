@@ -39,23 +39,13 @@ Do not treat README claims as verified facts.
 
 ---
 
-## Evidence Levels
+## Evidence and scope
 
-Every judgment must be labeled:
+Default to read-only analysis; an audit is not permission to repair, publish, or change the project's contract. Respect repository authority and the user's scope. Pin the revision and distinguish historical reports from current observations.
 
-| Level | Meaning |
-|---|---|
-| L0 Guess | Pure hypothesis, no evidence yet |
-| L1 Docs Claim | Claimed by README/docs |
-| L2 Config Schema | Supported by config/schema |
-| L3 Code Path | Confirmed in source code |
-| L4 Tests | Covered by tests |
-| L5 Runtime Verified | Reproduced locally |
-| L6 Maintainer Intent | Maintainer-confirmed intent |
+For each material judgment, record applicable dimensions independently (see [Evidence Model](reference/EVIDENCE-MODEL.md)): normative authority, implementation path, runtime witness, oracle adequacy, correspondence, and provenance. Separate confidence from evidence type; distinguish observed, inferred, reported, and not checked. No numeric evidence hierarchy: maintainer intent cannot prove implementation, and a passing test cannot prove its own sensitivity.
 
-Prefer L3-L5 for strong conclusions.
-
----
+Choose the smallest workflow that answers the question. A focused issue does not require a full project census. If the claim is universal or concerns verification, use the applicable probe in [Audit Methods](reference/AUDIT-METHODS.md). Load only the relevant subsection.
 
 ## Classification Rules
 
@@ -107,19 +97,19 @@ Write: 这个项目本质上是 ______，不是 ______。
 
 Identify main concepts. Classify as: core abstraction / secondary / missing / accidental.
 
-**Completion criterion**: Table with abstraction, status, evidence level, and notes.
+**Completion criterion**: Table with abstraction, status, supporting evidence, and notes.
 
 ### Step 3: Contract Map
 
 Create: Explicitly promised / Implicitly supported / Not promised / Ambiguous.
 
-**Completion criterion**: All four categories have at least one entry.
+**Completion criterion**: Classify applicable commitments; an empty or unknown category is valid. Never invent an entry.
 
 ### Step 4: Capability Map
 
 Table: Capability | Docs | Config | Code | Tests | Runtime | Judgment.
 
-**Completion criterion**: Each capability section has evidence from at least two source types.
+**Completion criterion**: Each material judgment identifies its supporting evidence and missing evidence; independent corroboration is required only where the claim or risk warrants it.
 
 ### Step 5: Trace the Main Flow
 
@@ -131,13 +121,13 @@ Describe the main operation as a trace. Then ask where missing abstractions woul
 
 Suggest tests that reveal real boundaries. See `reference/BOUNDARY-TESTS.md` for template lists.
 
-**Completion criterion**: At least 5 project-specific boundary tests identified.
+**Completion criterion**: Identify the smallest set of tests that distinguishes the material boundary claims, or explain why none is needed or feasible.
 
 ### Step 7: Classify Observed Issues
 
 For each issue: observed behavior, expected behavior, evidence, classification, confidence, reasoning, next action.
 
-**Completion criterion**: Every user-reported issue classified with evidence level and confidence.
+**Completion criterion**: Every user-reported issue classified with supporting evidence, confidence, and explicit unknowns.
 
 ### Step 8: Fit for User's Goal
 
@@ -151,13 +141,13 @@ Classify extension strategy: use as-is / configure / patch / wrap / fork / redes
 
 Rule: Missing option = configure/patch. Missing module = patch/wrap. Missing abstraction = fork/redesign. Conflicting worldview = redesign.
 
-**Completion criterion**: One clear strategy selected with rationale.
+**Completion criterion**: Recommend a strategy with rationale, or report INCONCLUSIVE when the required evidence is unavailable.
 
 ### Step 10: Contribution Plan
 
 Use when the user wants to contribute upstream. For every issue, decide disclosure classification, PR slicing, first PR recommendation. See `reference/CONTRIBUTION-PLANNING.md`.
 
-**Completion criterion**: First PR recommendation picked with justification.
+**Completion criterion**: Recommend a first PR only if contribution is requested and justified; otherwise stop with NO_CHANGE or an evidence-gathering action.
 
 ---
 
@@ -180,3 +170,6 @@ Use when the user wants to contribute upstream. For every issue, decide disclosu
 | `reference/CONTRIBUTION-PLANNING.md` | Security disclosure, patchability, first PR rules |
 | `reference/BOUNDARY-TESTS.md` | Generic and domain-specific boundary test lists |
 | `reference/OUTPUT-FORMAT.md` | Full report template with all sections |
+| `reference/EVIDENCE-MODEL.md` | Independent evidence dimensions and verdict rules |
+| `reference/AUDIT-METHODS.md` | Optional semantic closure, test evidence, authority, concurrency and amplification probes |
+| `EVALS.md` | Historical calibration cases and blind regression protocol |
