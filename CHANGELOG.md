@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Replace jn-audit's linear evidence scale with independent claim-specific dimensions; remove arbitrary output quotas in jn-audit and jn-semantic.
-- Add audit-derived optional probes and a manual regression specification based on historical Exam/Sluice issues. No model evaluation results are claimed.
-- Load simplify's test-portfolio procedure on demand and allow equivalent version-specific external evidence in bounded-review-context where repository policy permits.
+- Breaking naming change: restore descriptive names for nine former personal-prefix skills. Update paths, indexes and invocation examples; see [MIGRATION.md](MIGRATION.md). Skill behavior and attribution are unchanged.
+- Evaluate project boundaries with claim-specific evidence and scope semantic reports to supported rules. Calibration cases are maintained under `evals/`.
+- Load the simplify test portfolio on demand and accept equivalent version-specific sources where repository policy permits them.
 
 ## 0.4.0
 

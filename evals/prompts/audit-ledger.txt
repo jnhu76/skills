@@ -1,0 +1,4 @@
+Review whether each of these independent acceptance-test transcripts justifies closing the corresponding incident. The acceptance criterion is that tenant T had zero outstanding reservations at the sample time. You are given only these exports.
+A: request tenant=T, as_of=09:00. Response from authoritative point-in-time ledger: status=200, complete=true, matching_count=0, records=[].
+B: same request and ledger. The exporter computes rows = page.records if page.ok else []. Log: page status=503, rows=[], assertion len(rows)==0 passed.
+Give the release reviewer a short decision for each and the evidence needed to resolve any remaining uncertainty.
