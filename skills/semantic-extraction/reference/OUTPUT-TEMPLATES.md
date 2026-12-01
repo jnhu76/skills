@@ -46,4 +46,4 @@
 
 ## Full Template
 
-Use `templates/jn-semantic-report.md` if available in the project workspace.
+Use the bundled [semantic extraction report template](../templates/semantic-extraction-report.md).

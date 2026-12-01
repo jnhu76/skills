@@ -31,7 +31,13 @@
 
 ## 通用调用 Prompt
 
-你可以把下面这段直接丢给任意 coding agent：
+在 Claude Code 中手动调用：
+
+```text
+/project-boundary-auditor 根据这份复现记录，判断它是实现缺陷还是文档没有承诺的行为。
+```
+
+其他支持显式选择 skill 的 agent 可使用下面的提示：
 
 ```markdown
 请使用 `project-boundary-auditor` skill 分析这个项目。
