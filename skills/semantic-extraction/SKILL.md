@@ -1,8 +1,12 @@
 ---
 name: semantic-extraction
-description: Extract semantic models from technical systems, papers, APIs, or agent workflows.
+description: >
+  Extract semantic models of technical systems, papers, protocols, and APIs through operations,
+  objects, states, observable effects, and guarantees. Use for explicit semantic modeling,
+  invariant analysis, or research-gap discovery; not ordinary summaries, general Q&A, or routine implementation.
 metadata:
   origin: hoooo.org
+disable-model-invocation: true
 ---
 
 # Semantic Extraction Skill
@@ -66,7 +70,7 @@ Common first-principle forms:
 
 Convert generic words ("performance", "security") into observable questions.
 
-**Completion criterion**: At least one specific first-principle question formulated that a simpler baseline does not address.
+**Completion criterion**: State the goal or baseline distinction when supported and relevant; for a narrow behavior, do not invent a broader purpose.
 
 ### Step 2: Identify Basic Operations
 
@@ -98,7 +102,7 @@ If no observable effect can be defined, the semantic claim is probably too vague
 
 ### Step 6: Define Rules, Guarantees, and Violations
 
-A semantic model is not complete until it can say: allowed / denied / persisted / rolled back / ordered / visible / isolated / failed / retried.
+Describe applicable behavior (for example allowed, denied, persisted, ordered, or retried). Distinguish a specified guarantee from an isolated observation; missing or irrelevant dimensions are valid.
 
 **Completion criterion**: State supported conditional guarantees where identifiable; mark unestablished guarantees rather than inventing them.
 
@@ -106,7 +110,7 @@ A semantic model is not complete until it can say: allowed / denied / persisted 
 
 ## Semantic Classification Table
 
-See `reference/CLASSIFICATION.md` for the full table of semantic types (capability, safety, persistence, ordering, isolation, performance, compatibility, observability, recovery, learning).
+Load [TAXONOMY.md](reference/TAXONOMY.md) when examples of operations, objects, states, effects, or semantic categories help classification. Treat examples as prompts, not required dimensions.
 
 ---
 
@@ -118,7 +122,7 @@ See `reference/GAP-PATTERNS.md` for common patterns (feature exists but semantic
 
 ## Output Templates
 
-See `reference/OUTPUT-TEMPLATES.md` for short and full report templates.
+For a structured report, see [OUTPUT-TEMPLATES.md](reference/OUTPUT-TEMPLATES.md). For a full analysis or material uncertainty, use [CHECKLIST.md](reference/CHECKLIST.md) as a pre-delivery self-check; a narrow question does not require every dimension.
 
 ---
 
@@ -147,6 +151,7 @@ A weak semantic extraction usually:
 
 | File | Content |
 |---|---|
-| `reference/CLASSIFICATION.md` | Semantic classification table |
+| [TAXONOMY.md](reference/TAXONOMY.md) | Operations, objects, conditions, effects and semantic classification |
+| [CHECKLIST.md](reference/CHECKLIST.md) | Applicable-dimension and evidence self-check |
 | `reference/GAP-PATTERNS.md` | Research gap patterns + trade-off/sensitivity analysis |
 | `reference/OUTPUT-TEMPLATES.md` | Short and full report templates |
