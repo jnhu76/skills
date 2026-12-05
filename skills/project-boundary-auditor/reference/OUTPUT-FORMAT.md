@@ -13,7 +13,7 @@
 
 | Abstraction | Status | Evidence | Notes |
 |---|---|---|---|
-| ... | core/secondary/missing/accidental | Lx: ... | ... |
+| ... | core/secondary/missing/accidental | source / revision / observed or inferred | ... |
 
 ## 3. Contract Map
 
@@ -44,10 +44,14 @@
 
 ### Issue 1: ...
 
-**Observed behavior:** ...
+**Claim and scope:** ...
+**Observed or inferred behavior:** ...
 **Expected behavior:** ...
-**Evidence:** Docs / Config / Code / Tests / Runtime / Maintainer intent
+**Evidence:** Authority / implementation / runtime witness / oracle adequacy / correspondence / provenance (applicable dimensions only; mark unknowns)
+**Verification:** executed / reported / inferred / not run; exact source or command when available
 **Classification:** bug / boundary / gap / docs / env / misuse / debt / security
+**Verdict:** CONFIRMED / SUPPORTED / CANDIDATE / REFUTED / INCONCLUSIVE
+**Missing evidence:** ... / N/A
 **Confidence:** low / medium / high
 **Reasoning:** ...
 **Suggested next action:** use as-is / file issue / patch / fork / wrap / avoid / private disclosure
@@ -69,7 +73,7 @@ Project fit: ...
 
 ## 9. Final Judgment
 
-use as-is / configure / patch / wrap / fork / redesign
+use as-is / configure / patch / wrap / fork / redesign / INCONCLUSIVE
 
 ## 10. Contribution Plan
 

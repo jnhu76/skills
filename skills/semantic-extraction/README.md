@@ -4,7 +4,7 @@ This Claude skill extracts semantics from technical systems, papers, benchmarks,
 
 ## Install
 
-Copy this directory to:
+For Claude Code, copy this directory to one of the following locations. The packaged `disable-model-invocation: true` preserves manual-only invocation in supporting clients; see [invocation compatibility](../../MIGRATION.md#invocation-compatibility).
 
 ```bash
 .claude/skills/semantic-extraction/

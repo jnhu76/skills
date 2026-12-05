@@ -1,7 +1,11 @@
 ---
 name: project-boundary-auditor
-description: Analyze a software project's real boundaries — bugs, gaps, debt, contribution strategy.
-origin: hoooo.org
+description: >
+  Audit a software project or subsystem against actual contracts, implementation boundaries,
+  and architectural fit. Use for evidence-backed boundary investigations, adoption decisions,
+  or upstream contribution planning; not routine PR review or lightweight classification of isolated symptoms.
+metadata:
+  origin: hoooo.org
 disable-model-invocation: true
 ---
 
@@ -17,7 +21,7 @@ The goal is not to summarize the project, but to understand its real contract, f
 
 ## When to Use
 
-Use when the user asks: "这个项目到底能不能用？", "这是 bug 还是边界？", "这个项目适合 fork 吗？", "它能不能作为我们项目的基础？", "我怎么真正理解这个项目？", "哪些问题适合提 issue / PR / 安全披露？"
+Use for project/subsystem boundary investigations, including a concrete symptom when resolving it requires contract or implementation investigation. For lightweight classification of an isolated symptom, prefer `bug-or-boundary` if available; ordinary PR review is out of scope.
 
 ---
 
@@ -39,31 +43,21 @@ Do not treat README claims as verified facts.
 
 ---
 
-## Evidence Levels
+## Evidence and scope
 
-Every judgment must be labeled:
+Default to read-only analysis; an audit is not permission to repair, publish, or change the project's contract. Respect repository authority and the user's scope. Pin the revision and distinguish historical reports from current observations.
 
-| Level | Meaning |
-|---|---|
-| L0 Guess | Pure hypothesis, no evidence yet |
-| L1 Docs Claim | Claimed by README/docs |
-| L2 Config Schema | Supported by config/schema |
-| L3 Code Path | Confirmed in source code |
-| L4 Tests | Covered by tests |
-| L5 Runtime Verified | Reproduced locally |
-| L6 Maintainer Intent | Maintainer-confirmed intent |
+For each material judgment, record applicable dimensions independently (see [Evidence Model](reference/EVIDENCE-MODEL.md)): normative authority, implementation path, runtime witness, oracle adequacy, correspondence, and provenance. Separate confidence from evidence type; distinguish observed, inferred, reported, and not checked. No numeric evidence hierarchy: maintainer intent cannot prove implementation, and a passing test cannot prove its own sensitivity.
 
-Prefer L3-L5 for strong conclusions.
-
----
+Choose the smallest workflow that answers the question. A focused issue does not require a full project census. If the claim is universal or concerns verification, use the applicable probe in [Audit Methods](reference/AUDIT-METHODS.md). Load only the relevant subsection.
 
 ## Classification Rules
 
 ### Bug
 
-A. Contract violation: docs say it should work, config/schema implies it, code has intended path, tests/maintainers expect it, minimal reproduction fails consistently.
+A bug is a violation of a supported contract or established invariant under a legal input, state, or execution schedule. Establish the violation with sufficient static reasoning, runtime evidence, or both; runtime reproduction is not universally required. Record NOT_RUN when not executed. When evidence is insufficient, report CANDIDATE or INCONCLUSIVE rather than a confirmed defect.
 
-B. Local internal contradiction: unreachable code, duplicate return, unsafe fallback, broken invariant, exception swallowing, mismatched serialization.
+Internal contradictions (for example a broken invariant, unsafe fallback, or mismatched serialization) are candidates; show the actual violated obligation and legal trigger before confirming.
 
 ### Design Boundary
 
@@ -97,6 +91,8 @@ Involves secrets, encryption keys, auth, permissions, sandbox escape, RCE, unsaf
 
 ## Analysis Workflow
 
+Select only the steps needed for the user's question. The full workflow is for broad project audits; skip irrelevant steps without inventing entries.
+
 ### Step 1: One-Sentence Positioning
 
 Write: 这个项目本质上是 ______，不是 ______。
@@ -107,19 +103,19 @@ Write: 这个项目本质上是 ______，不是 ______。
 
 Identify main concepts. Classify as: core abstraction / secondary / missing / accidental.
 
-**Completion criterion**: Table with abstraction, status, evidence level, and notes.
+**Completion criterion**: Table with abstraction, status, supporting evidence, and notes.
 
 ### Step 3: Contract Map
 
 Create: Explicitly promised / Implicitly supported / Not promised / Ambiguous.
 
-**Completion criterion**: All four categories have at least one entry.
+**Completion criterion**: Classify applicable commitments; an empty or unknown category is valid. Never invent an entry.
 
 ### Step 4: Capability Map
 
 Table: Capability | Docs | Config | Code | Tests | Runtime | Judgment.
 
-**Completion criterion**: Each capability section has evidence from at least two source types.
+**Completion criterion**: Each material judgment identifies its supporting evidence and missing evidence; independent corroboration is required only where the claim or risk warrants it.
 
 ### Step 5: Trace the Main Flow
 
@@ -131,13 +127,13 @@ Describe the main operation as a trace. Then ask where missing abstractions woul
 
 Suggest tests that reveal real boundaries. See `reference/BOUNDARY-TESTS.md` for template lists.
 
-**Completion criterion**: At least 5 project-specific boundary tests identified.
+**Completion criterion**: Identify the smallest set of tests that distinguishes the material boundary claims, or explain why none is needed or feasible.
 
 ### Step 7: Classify Observed Issues
 
-For each issue: observed behavior, expected behavior, evidence, classification, confidence, reasoning, next action.
+For each issue: claim, scope, observed or inferred behavior, expected behavior, classification, verdict, applicable and missing evidence, confidence, reasoning, next action.
 
-**Completion criterion**: Every user-reported issue classified with evidence level and confidence.
+**Completion criterion**: Every user-reported issue classified where supported, with a separate verdict, supporting evidence, confidence, and explicit unknowns.
 
 ### Step 8: Fit for User's Goal
 
@@ -151,19 +147,19 @@ Classify extension strategy: use as-is / configure / patch / wrap / fork / redes
 
 Rule: Missing option = configure/patch. Missing module = patch/wrap. Missing abstraction = fork/redesign. Conflicting worldview = redesign.
 
-**Completion criterion**: One clear strategy selected with rationale.
+**Completion criterion**: Recommend a strategy with rationale, or report INCONCLUSIVE when the required evidence is unavailable.
 
 ### Step 10: Contribution Plan
 
 Use when the user wants to contribute upstream. For every issue, decide disclosure classification, PR slicing, first PR recommendation. See `reference/CONTRIBUTION-PLANNING.md`.
 
-**Completion criterion**: First PR recommendation picked with justification.
+**Completion criterion**: Recommend a first PR only if contribution is requested and justified; otherwise stop with NO_CHANGE or an evidence-gathering action.
 
 ---
 
 ## Important Rules
 
-- Do not call something a bug without contract evidence.
+- Do not confirm a bug without evidence of the violated contract or established invariant and a sufficient argument for the violation.
 - Do not treat README claims as verified facts.
 - Separate user expectation from project commitment.
 - Prefer concrete reproduction steps over opinions.
@@ -180,3 +176,5 @@ Use when the user wants to contribute upstream. For every issue, decide disclosu
 | `reference/CONTRIBUTION-PLANNING.md` | Security disclosure, patchability, first PR rules |
 | `reference/BOUNDARY-TESTS.md` | Generic and domain-specific boundary test lists |
 | `reference/OUTPUT-FORMAT.md` | Full report template with all sections |
+| `reference/EVIDENCE-MODEL.md` | Independent evidence dimensions and verdict rules |
+| `reference/AUDIT-METHODS.md` | Optional semantic closure, test evidence, authority, concurrency and amplification probes |

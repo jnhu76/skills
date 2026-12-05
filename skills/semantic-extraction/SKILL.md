@@ -1,7 +1,11 @@
 ---
 name: semantic-extraction
-description: Extract semantic models from technical systems, papers, APIs, or agent workflows.
-origin: hoooo.org
+description: >
+  Extract semantic models of technical systems, papers, protocols, and APIs through operations,
+  objects, states, observable effects, and guarantees. Use for explicit semantic modeling,
+  invariant analysis, or research-gap discovery; not ordinary summaries, general Q&A, or routine implementation.
+metadata:
+  origin: hoooo.org
 disable-model-invocation: true
 ---
 
@@ -30,7 +34,7 @@ A research gap appears when a claimed feature has hidden preconditions, a guaran
 
 ## Required Output Style
 
-Produce structured analysis in Chinese unless the user asks otherwise. Prefer these sections:
+Produce structured analysis in Chinese unless the user asks otherwise. Choose a focused answer for a narrow question; use the following sections only as applicable for a full semantic model. Empty dimensions are valid; never manufacture primitives, states or gaps to meet a quota.
 
 1. 第一性目标
 2. 基本操作
@@ -66,7 +70,7 @@ Common first-principle forms:
 
 Convert generic words ("performance", "security") into observable questions.
 
-**Completion criterion**: At least one specific first-principle question formulated that a simpler baseline does not address.
+**Completion criterion**: State the goal or baseline distinction when supported and relevant; for a narrow behavior, do not invent a broader purpose.
 
 ### Step 2: Identify Basic Operations
 
@@ -74,19 +78,19 @@ Find the smallest repeated actions. Operations should be verbs. If an operation 
 
 Examples: read/write/execute for sandbox; point lookup/range scan for database; spawn/await/block for runtime.
 
-**Completion criterion**: Operation list complete with at least 5 primitive verbs.
+**Completion criterion**: Identify all relevant primitive operations at the chosen scope; justify the decomposition, not a count.
 
 ### Step 3: Identify Objects and Resources
 
 The same operation has different meaning on different objects. Build a table: Operation | Object | Semantic meaning.
 
-**Completion criterion**: At least 3 operation-object pairs with distinct semantic meanings.
+**Completion criterion**: Identify operation-object pairs that change semantics; one or none is valid if supported.
 
 ### Step 4: Identify States, Stages, and Conditions
 
 Semantic differences appear under state changes. Ask: When does the same operation become legal, illegal, expensive, unsafe, or meaningless?
 
-**Completion criterion**: At least 2 state-dependent semantic differences identified.
+**Completion criterion**: Identify relevant state-dependent distinctions, or explain why the operation is state-independent or unknown.
 
 ### Step 5: Identify Observable Effects
 
@@ -94,19 +98,19 @@ Semantics must land on evidence. Ask: What can we observe from outside the mecha
 
 If no observable effect can be defined, the semantic claim is probably too vague.
 
-**Completion criterion**: Each identified operation has at least one measurable observable effect.
+**Completion criterion**: For each operation, cite its observed or specified effect. When the evidence gives no outcome, identify what observation would resolve it.
 
 ### Step 6: Define Rules, Guarantees, and Violations
 
-A semantic model is not complete until it can say: allowed / denied / persisted / rolled back / ordered / visible / isolated / failed / retried.
+Describe applicable behavior (for example allowed, denied, persisted, ordered, or retried). Distinguish a specified guarantee from an isolated observation; missing or irrelevant dimensions are valid.
 
-**Completion criterion**: At least one rule of the form "If condition, then behavior" is defined.
+**Completion criterion**: State supported conditional guarantees where identifiable; mark unestablished guarantees rather than inventing them.
 
 ---
 
 ## Semantic Classification Table
 
-See `reference/CLASSIFICATION.md` for the full table of semantic types (capability, safety, persistence, ordering, isolation, performance, compatibility, observability, recovery, learning).
+Load [TAXONOMY.md](reference/TAXONOMY.md) when examples of operations, objects, states, effects, or semantic categories help classification. Treat examples as prompts, not required dimensions.
 
 ---
 
@@ -118,7 +122,7 @@ See `reference/GAP-PATTERNS.md` for common patterns (feature exists but semantic
 
 ## Output Templates
 
-See `reference/OUTPUT-TEMPLATES.md` for short and full report templates.
+For a structured report, see [OUTPUT-TEMPLATES.md](reference/OUTPUT-TEMPLATES.md). For a full analysis or material uncertainty, use [CHECKLIST.md](reference/CHECKLIST.md) as a pre-delivery self-check; a narrow question does not require every dimension.
 
 ---
 
@@ -127,10 +131,10 @@ See `reference/OUTPUT-TEMPLATES.md` for short and full report templates.
 A good semantic extraction should:
 - Distinguish feature from semantic guarantee.
 - Identify operations, objects, states, and effects.
-- Produce at least one rule of the form `condition → behavior`.
-- Identify hidden assumptions and substrate dependencies.
+- Express supported rules as `condition → behavior`. When the material establishes no rule, report the unknown and the observation needed to resolve it.
+- Identify hidden assumptions and substrate dependencies. For a universal rule or guard, trace semantic participants across direct calls, wrappers, callbacks, cleanup, aliases and independent entry points; distinguish actual coverage from examples and seek a representation-changing counterexample. A locally passing test does not establish semantic closure.
 - Separate safety, performance, compatibility, and recovery semantics.
-- Produce testable research or engineering gaps.
+- Report research or engineering gaps when supported.
 - Suggest experiments with controlled variables.
 
 A weak semantic extraction usually:
@@ -147,6 +151,7 @@ A weak semantic extraction usually:
 
 | File | Content |
 |---|---|
-| `reference/CLASSIFICATION.md` | Semantic classification table |
+| [TAXONOMY.md](reference/TAXONOMY.md) | Operations, objects, conditions, effects and semantic classification |
+| [CHECKLIST.md](reference/CHECKLIST.md) | Applicable-dimension and evidence self-check |
 | `reference/GAP-PATTERNS.md` | Research gap patterns + trade-off/sensitivity analysis |
 | `reference/OUTPUT-TEMPLATES.md` | Short and full report templates |
