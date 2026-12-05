@@ -1,5 +1,5 @@
 ---
-name: jn-feedback
+name: english-output-feedback-coach
 description: Correct English output using vocabulary, chunks, and sentence patterns from recent input.
 origin: hoooo.org
 disable-model-invocation: true

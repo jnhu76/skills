@@ -1,5 +1,5 @@
 ---
-name: jn-semantic
+name: semantic-extraction
 description: Extract semantic models from technical systems, papers, APIs, or agent workflows.
 origin: hoooo.org
 disable-model-invocation: true

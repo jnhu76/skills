@@ -1,5 +1,5 @@
 ---
-name: jn-vocab
+name: english-vocab-card-builder
 description: Build vocabulary cards from English articles — base forms, collocations, Anki export.
 origin: hoooo.org
 disable-model-invocation: true

@@ -1,5 +1,5 @@
 ---
-name: jn-chunk
+name: english-listening-chunk-trainer
 description: Split English transcripts into listening chunks with weak forms, linking, stress, shadowing.
 origin: hoooo.org
 disable-model-invocation: true

@@ -1,5 +1,5 @@
 ---
-name: jn-audit
+name: project-boundary-auditor
 description: Analyze a software project's real boundaries — bugs, gaps, debt, contribution strategy.
 origin: hoooo.org
 disable-model-invocation: true

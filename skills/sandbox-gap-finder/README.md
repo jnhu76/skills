@@ -1,4 +1,4 @@
-# jn-sandbox
+# sandbox-gap-finder
 
 ## 这个 skill 是干什么的？
 
@@ -26,7 +26,7 @@ minimum necessary privilege + maximum task capability + bounded execution effect
 ## 调用 Prompt
 
 ```markdown
-请使用 `jn-sandbox` skill 审查下面这个 sandbox 系统。
+请使用 `sandbox-gap-finder` skill 审查下面这个 sandbox 系统。
 
 对象：
 

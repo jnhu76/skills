@@ -1,5 +1,5 @@
 ---
-name: jn-sandbox
+name: sandbox-gap-finder
 description: Analyze AI agent sandbox systems from first principles to find R&D gaps.
 origin: hoooo.org
 disable-model-invocation: true

@@ -1,5 +1,5 @@
 ---
-name: jn-sentence
+name: english-sentence-pattern-miner
 description: Extract reusable sentence patterns from English articles for writing and retelling.
 origin: hoooo.org
 disable-model-invocation: true
