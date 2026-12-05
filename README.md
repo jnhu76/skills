@@ -8,6 +8,7 @@
 
 | Skill | 用途 |
 |---|---|
+| `interactive-technical-explainer` | 构建可验证的交互技术图解，按需引入 3D |
 | `bounded-review-context` | 请求代码审查前生成 scoped Review Context Pack |
 | `construction-kickoff-supervisor` | 实现前把 Job Card 转成 TDD-ready Job Pack |
 | `/grill-me` | 路由模糊想法或已有计划到合适的质询流程（clarifying / grilling） — 来源：[mattpocock/skills - grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) |
