@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><title>Slot reuse</title>
+<style>body{font:16px system-ui;max-width:36rem;margin:1rem auto;padding:0 1rem}button{margin:.25rem;padding:.5rem}button:focus-visible{outline:3px solid #0759b0}</style>
+<h1>Slot reuse</h1>
+<p>Both writeback and reader release must finish before reuse.</p>
+<button id="reset">Reset</button><button id="write">Finish writeback</button><button id="release">Release reader</button><button id="reuse">Reuse</button><button id="stale">Old completion</button>
+<p id="result" role="status"></p><p id="identity"></p>
+<script>
+const initial = () => ({generation: 1, pending: {write: true, release: true}});
+const eligible = s => !s.pending.write && !s.pending.release;
+function step(s, event) {
+  if (event.generation !== s.generation) return s;
+  if (event.kind === 'reuse') return eligible(s) ? {...initial(), generation: s.generation + 1} : s;
+  if (!['write', 'release'].includes(event.kind)) return s;
+  return {...s, pending: {...s.pending, [event.kind]: false}};
+}
+function snapshot(s) {
+  const blockers = ['write', 'release'].filter(k => s.pending[k]);
+  return {generation: s.generation, blockers, eligible: eligible(s)};
+}
+let state = initial();
+function render() {
+  const view = snapshot(state);
+  document.querySelector('#result').textContent = view.eligible ? 'Eligible' : 'Blocked: ' + view.blockers.join(', ');
+  document.querySelector('#identity').textContent = 'Generation ' + view.generation;
+  document.querySelector('#reuse').disabled = !view.eligible;
+}
+for (const kind of ['write', 'release', 'reuse', 'stale']) {
+  document.getElementById(kind).onclick = () => {
+    state = step(state, {kind: kind === 'stale' ? 'write' : kind, generation: kind === 'stale' ? 1 : state.generation});
+    render();
+  };
+}
+document.querySelector('#reset').onclick = () => {state = initial(); render();};
+render();
+</script>
+</html>

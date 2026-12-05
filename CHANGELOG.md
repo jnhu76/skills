@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-
+- Add `interactive-technical-explainer`: verifiable interactive technical explanations with optional 3D and a representative browser fixture.
 - Align audit verdicts with claim-specific evidence; preserve manual invocation, consolidate semantic references, and extract the review-pack template.
 - Breaking naming change: restore descriptive names for nine former personal-prefix skills. Update paths, indexes and invocation examples; see [MIGRATION.md](MIGRATION.md). Skill behavior and attribution are unchanged.
 - Evaluate project boundaries with claim-specific evidence and scope semantic reports to supported rules. Calibration cases are maintained under `evals/`.
