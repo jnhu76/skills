@@ -31,7 +31,7 @@
 
 ## 通用调用 Prompt
 
-安装前，把 `"project-boundary-auditor": "user-invocable-only"` 合并到目标 Claude Code 配置的 `skillOverrides` 中。项目、个人安装与旧版本设置见[迁移说明](../../MIGRATION.md#manual-invocation-in-claude-code)。
+在支持 `disable-model-invocation` 的客户端中，本 skill 保留手动调用限制。其他客户端的调用控制见[迁移说明](../../MIGRATION.md#invocation-compatibility)。
 
 在 Claude Code 中手动调用：
 

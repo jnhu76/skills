@@ -1,8 +1,12 @@
 ---
 name: project-boundary-auditor
-description: Analyze a software project's real boundaries — bugs, gaps, debt, contribution strategy.
+description: >
+  Audit a software project or subsystem against actual contracts, implementation boundaries,
+  and architectural fit. Use for evidence-backed boundary investigations, adoption decisions,
+  or upstream contribution planning; not routine PR review or lightweight classification of isolated symptoms.
 metadata:
   origin: hoooo.org
+disable-model-invocation: true
 ---
 
 # Project Boundary Auditor
@@ -17,7 +21,7 @@ The goal is not to summarize the project, but to understand its real contract, f
 
 ## When to Use
 
-Use when the user asks: "这个项目到底能不能用？", "这是 bug 还是边界？", "这个项目适合 fork 吗？", "它能不能作为我们项目的基础？", "我怎么真正理解这个项目？", "哪些问题适合提 issue / PR / 安全披露？"
+Use for project/subsystem boundary investigations, including a concrete symptom when resolving it requires contract or implementation investigation. For lightweight classification of an isolated symptom, prefer `bug-or-boundary` if available; ordinary PR review is out of scope.
 
 ---
 
@@ -51,9 +55,9 @@ Choose the smallest workflow that answers the question. A focused issue does not
 
 ### Bug
 
-A. Contract violation: docs say it should work, config/schema implies it, code has intended path, tests/maintainers expect it, minimal reproduction fails consistently.
+A bug is a violation of a supported contract or established invariant under a legal input, state, or execution schedule. Establish the violation with sufficient static reasoning, runtime evidence, or both; runtime reproduction is not universally required. Record NOT_RUN when not executed. When evidence is insufficient, report CANDIDATE or INCONCLUSIVE rather than a confirmed defect.
 
-B. Local internal contradiction: unreachable code, duplicate return, unsafe fallback, broken invariant, exception swallowing, mismatched serialization.
+Internal contradictions (for example a broken invariant, unsafe fallback, or mismatched serialization) are candidates; show the actual violated obligation and legal trigger before confirming.
 
 ### Design Boundary
 
@@ -86,6 +90,8 @@ Involves secrets, encryption keys, auth, permissions, sandbox escape, RCE, unsaf
 ---
 
 ## Analysis Workflow
+
+Select only the steps needed for the user's question. The full workflow is for broad project audits; skip irrelevant steps without inventing entries.
 
 ### Step 1: One-Sentence Positioning
 
@@ -125,9 +131,9 @@ Suggest tests that reveal real boundaries. See `reference/BOUNDARY-TESTS.md` for
 
 ### Step 7: Classify Observed Issues
 
-For each issue: observed behavior, expected behavior, evidence, classification, confidence, reasoning, next action.
+For each issue: claim, scope, observed or inferred behavior, expected behavior, classification, verdict, applicable and missing evidence, confidence, reasoning, next action.
 
-**Completion criterion**: Every user-reported issue classified with supporting evidence, confidence, and explicit unknowns.
+**Completion criterion**: Every user-reported issue classified where supported, with a separate verdict, supporting evidence, confidence, and explicit unknowns.
 
 ### Step 8: Fit for User's Goal
 
@@ -153,7 +159,7 @@ Use when the user wants to contribute upstream. For every issue, decide disclosu
 
 ## Important Rules
 
-- Do not call something a bug without contract evidence.
+- Do not confirm a bug without evidence of the violated contract or established invariant and a sufficient argument for the violation.
 - Do not treat README claims as verified facts.
 - Separate user expectation from project commitment.
 - Prefer concrete reproduction steps over opinions.

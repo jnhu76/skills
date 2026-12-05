@@ -21,11 +21,3 @@ Recover owner, borrow, transfer, terminal authority, publication/observation and
 ## Algorithm amplification
 
 For repeated discovery or redundant work, count inspected items per useful item, probes per relevant transition, lock acquisitions per useful operation, allocations/copies/queries per operation where applicable. State workload, denominators and zero-work handling. High amplification is a candidate, not a measured bottleneck. Compare a scan baseline against incremental state, batching or another minimal alternative only after measuring material exposure; include metadata maintenance, memory/coherence, correctness, tail latency and noise. Keep NO_CHANGE when savings do not justify extra state.
-
-## Sources
-
-- [Exam #374](https://github.com/jnhu76/exam/issues/374): semantic closure research proposal.
-- [Exam #1056](https://github.com/jnhu76/exam/issues/1056), [#718](https://github.com/jnhu76/exam/issues/718): vacuous assertion and physical-proof calibration.
-- [Exam #920](https://github.com/jnhu76/exam/issues/920), [#731](https://github.com/jnhu76/exam/issues/731): artifact and configuration authority.
-- [Sluice #557](https://github.com/jnhu76/Sluice/issues/557), [#643](https://github.com/jnhu76/Sluice/issues/643), [#638](https://github.com/jnhu76/Sluice/issues/638): causal witness, adjacent state, adapter boundary.
-- [Sluice #668](https://github.com/jnhu76/Sluice/issues/668): amplification research candidate, not a proven performance win.
