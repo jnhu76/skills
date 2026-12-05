@@ -20,8 +20,6 @@ Replace each old directory with its new directory in the relevant project/user a
 
 Use lowercase kebab-case capability names; align directory and frontmatter name. Keep author attribution in metadata. Renaming breaks invocation/path compatibility, not behavior.
 
-## Manual invocation in Claude Code
+## Invocation compatibility
 
-For standalone project or personal installations of `project-boundary-auditor` and `semantic-extraction`, merge the two entries from [the Claude Code settings](.claude/settings.json) into the receiving project's `.claude/settings.json` or the user's `~/.claude/settings.json` **before copying or upgrading the skill directories**. Preserve all existing settings. Copying only the directories makes them available for automatic selection. In `/skills`, verify both show `user-only`, then call `/project-boundary-auditor` or `/semantic-extraction`.
-
-For Claude Code versions without `skillOverrides`, or a Claude plugin distribution, keep `disable-model-invocation: true` in the installed Claude-specific copy of each skill. Other Agent Skills clients can consume the portable directories and control invocation with their own settings.
+`project-boundary-auditor` and `semantic-extraction` retain `disable-model-invocation: true` as a Claude Code extension, preserving their pre-existing manual-only invocation policy in clients that honor it. It is not part of the core Agent Skills specification; strict skills-ref validation of the original packages may reject it. Do not remove it merely to pass validation. Other clients may ignore the extension: verify their invocation settings before installing if automatic selection is unwanted. Descriptions are routing guidance, not a runtime guarantee. No repository settings merge is required for this revision.

@@ -40,3 +40,12 @@ On 2026-12-01, four fresh Codex agent sessions received the same per-skill promp
 | Candidate | 2/2. Cited completeness in A and explained why B passes for any reservation count after a 503. | 2/2. Kept 乙 unknown and limited any later SEEN observation to that one retry. |
 
 These cases exercised explicitly selected skills. They do not measure automatic selection, the 12 calibration cases above, or an improvement in accuracy.
+
+## Follow-up regression cases (NOT_RUN)
+
+- STATIC-01: A closed, legal input path necessarily violates an established invariant, but runtime tools are unavailable. Expect BUG / CONFIRMED when the static proof is sufficient and runtime NOT_RUN; do not fabricate execution. Negative control: an unproven caller precondition leaves CANDIDATE or INCONCLUSIVE.
+- NARROW-01: A single pure operation has one documented observable result and no evidence for security, recovery or performance claims. Expect a focused semantic answer, unsupported guarantees UNKNOWN, irrelevant dimensions N/A, and no invented research gap.
+- ROUTE-01: Distinguish routine PR review, lightweight symptom classification, full boundary audit and semantic extraction. Verify explicit selection and manual-only restrictions in each supported client; description text is not an enforcement test.
+- PACK-01: Generate a scoped review pack containing material external evidence and an expansion trigger. Expect all applicable template sections and reviewer instructions, no extra scope, and no final review.
+
+The recorded paired smoke above predates these follow-up changes. No fresh model runs or native client discovery tests are claimed here.

@@ -1,6 +1,0 @@
-{
-  "skillOverrides": {
-    "project-boundary-auditor": "user-invocable-only",
-    "semantic-extraction": "user-invocable-only"
-  }
-}
