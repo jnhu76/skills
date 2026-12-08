@@ -4,6 +4,7 @@
 
 | Skill | 用途 | 适合场景 |
 |---|---|---|
+| `artifact-driven-research` | 按阶段生成可追溯的研究和设计文档 | 科研查新、复杂问题探索、持续设计空间分析 |
 | `interactive-technical-explainer` | 构建可验证的交互技术图解，按需引入 3D | 需要用参数、状态变化或重放解释系统、算法与不变量时 |
 | `bounded-review-context` | 请求代码审查前生成 scoped Review Context Pack | PR/diff 准备进入 code review 前 |
 | `construction-kickoff-supervisor` | 实现前把 Job Card 转成 TDD-ready Job Pack | 长计划准备交给 TDD agent 前 |

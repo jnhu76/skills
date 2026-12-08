@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `artifact-driven-research`: persistent research artifacts, evidence and decision traceability, revision-aware handoffs, and behavioral evaluation cases.
+
 - Add `interactive-technical-explainer`: verifiable interactive technical explanations with optional 3D and a representative browser fixture.
 - Align audit verdicts with claim-specific evidence; preserve manual invocation, consolidate semantic references, and extract the review-pack template.
 - Breaking naming change: restore descriptive names for nine former personal-prefix skills. Update paths, indexes and invocation examples; see [MIGRATION.md](MIGRATION.md). Skill behavior and attribution are unchanged.
