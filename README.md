@@ -8,6 +8,7 @@
 
 | Skill | 用途 |
 |---|---|
+| `pragmatic-inference-trainer` | 中文语用推理训练：言外之意、语境判断、意图识别、证据校准与自然回应 |
 | `artifact-driven-research` | 开放世界研究与设计：阶段文档、证据追溯与持续主线 |
 | `interactive-technical-explainer` | 构建可验证的交互技术图解，按需引入 3D |
 | `bounded-review-context` | 请求代码审查前生成 scoped Review Context Pack |
